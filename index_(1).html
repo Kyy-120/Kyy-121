@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description" content="交互式元素周期表 - 探索118种化学元素的奥秘，学习化学知识">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>元素周期表 - 探索化学的奥秘</title>
+    <link rel="stylesheet" href="style_(1).css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 头部导航 -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">⚛️</span>
+                    <h1>元素周期表</h1>
+                </div>
+                <nav class="nav">
+            <button class="nav-btn active" data-section="periodic-table">周期表</button>
+            <button class="nav-btn" data-section="history">历史</button>
+            <button class="nav-btn" data-section="compare">对比</button>
+            <button class="nav-btn" data-section="learn">学习</button>
+            <button class="nav-btn" data-section="tools">工具</button>
+            <button class="nav-btn" data-section="progress">进度</button>
+                    <button class="nav-btn" data-section="life">生活</button>
+        </nav>
+                <button class="search-toggle">🔍</button>
+            </div>
+            <div class="search-bar hidden">
+                <input type="text" id="search-input" placeholder="搜索元素名称、符号或原子序数...">
+                <button class="search-close">✕</button>
+            </div>
+        </header>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 周期表页面 -->
+            <section id="periodic-table" class="section active">
+                <div class="section-header">
+                    <h2>元素周期表</h2>
+                    <p>探索118种化学元素的世界</p>
+                </div>
+
+                <!-- 互动工具栏 -->
+                <div class="interactive-toolbar">
+                    <button class="interactive-btn" id="heatmap-toggle" title="属性热力图">
+                        <span class="btn-icon">🌡️</span>
+                        <span>热力图</span>
+                    </button>
+                    <button class="interactive-btn" id="periodic-trend" title="周期趋势">
+                        <span class="btn-icon">📈</span>
+                        <span>趋势</span>
+                    </button>
+                    <button class="interactive-btn" id="favorites-toggle" title="我的收藏">
+                        <span class="btn-icon">⭐</span>
+                        <span>收藏</span>
+                    </button>
+                    <button class="interactive-btn" id="element-game" title="元素游戏">
+                        <span class="btn-icon">🎮</span>
+                        <span>游戏</span>
+                    </button>
+                </div>
+
+                <!-- 热力图控制面板 -->
+                <div id="heatmap-panel" class="control-panel hidden">
+                    <h4>选择属性查看热力图</h4>
+                    <div class="heatmap-options">
+                        <button class="heatmap-btn" data-property="atomic-mass">原子量</button>
+                        <button class="heatmap-btn" data-property="electronegativity">电负性</button>
+                        <button class="heatmap-btn" data-property="melting-point">熔点</button>
+                        <button class="heatmap-btn" data-property="boiling-point">沸点</button>
+                        <button class="heatmap-btn" data-property="density">密度</button>
+                    </div>
+                </div>
+
+                <!-- 周期趋势面板 -->
+                <div id="trend-panel" class="control-panel hidden">
+                    <h4>周期律趋势高亮</h4>
+                    <div class="trend-options">
+                        <button class="trend-btn" data-trend="group">同族元素</button>
+                        <button class="trend-btn" data-trend="period">同周期元素</button>
+                        <button class="trend-btn" data-trend="valence">价电子数</button>
+                        <button class="trend-btn" data-trend="metallic">金属性</button>
+                    </div>
+                </div>
+
+                <!-- 收藏列表 -->
+                <div id="favorites-panel" class="control-panel hidden">
+                    <h4>我的元素收藏</h4>
+                    <div id="favorites-list" class="favorites-list">
+                        <p class="empty-hint">还没有收藏元素，点击元素卡片上的⭐添加收藏</p>
+                    </div>
+                </div>
+
+                <!-- 元素游戏中心 -->
+                <div id="game-panel" class="control-panel hidden">
+                    <div class="game-panel-title">
+                        <h4>元素游戏中心</h4>
+                    </div>
+                    <p class="game-description">选择一个游戏开始挑战！</p>
+                    <div class="game-selector">
+                        <button class="game-card" data-game="discovery">
+                            <span class="game-icon">🎯</span>
+                            <span class="game-title">元素发现</span>
+                            <span class="game-desc">根据提示找出元素</span>
+                        </button>
+                        <button class="game-card" data-game="memory">
+                            <span class="game-icon">🧠</span>
+                            <span class="game-title">记忆挑战</span>
+                            <span class="game-desc">记住位置快速点击</span>
+                        </button>
+                        <button class="game-card" data-game="property">
+                            <span class="game-icon">🔍</span>
+                            <span class="game-title">属性猜猜乐</span>
+                            <span class="game-desc">根据属性猜元素</span>
+                        </button>
+                        <button class="game-card" data-game="pairing">
+                            <span class="game-icon">🔗</span>
+                            <span class="game-title">符号配对</span>
+                            <span class="game-desc">符号与汉字匹配</span>
+                        </button>
+                        <button class="game-card" data-game="equation">
+                            <span class="game-icon">⚗️</span>
+                            <span class="game-title">方程式填空</span>
+                            <span class="game-desc">完成化学方程式</span>
+                        </button>
+                    </div>
+                    <div id="game-content" class="game-content hidden">
+                        <div class="game-header">
+                            <span class="game-title-large" id="game-title-large"></span>
+                            <button class="game-back-btn" id="game-back-btn">← 返回</button>
+                        </div>
+                        <div class="game-hint" id="game-hint"></div>
+                        <div class="game-score">
+                            <span>得分: <strong id="game-score">0</strong></span>
+                            <span>连击: <strong id="game-streak">0</strong></span>
+                        </div>
+                        <div id="game-area" class="game-area"></div>
+                        <button id="game-start" class="game-start-btn hidden">开始游戏</button>
+                    </div>
+                </div>
+
+                <!-- 分类筛选器 -->
+                <div class="filter-container">
+                    <button class="filter-btn active" data-filter="all">全部</button>
+                    <button class="filter-btn" data-filter="alkali-metal">碱金属</button>
+                    <button class="filter-btn" data-filter="alkaline-earth">碱土金属</button>
+                    <button class="filter-btn" data-filter="transition-metal">过渡金属</button>
+                    <button class="filter-btn" data-filter="post-transition">后过渡金属</button>
+                    <button class="filter-btn" data-filter="metalloid">准金属</button>
+                    <button class="filter-btn" data-filter="nonmetal">非金属</button>
+                    <button class="filter-btn" data-filter="halogen">卤素</button>
+                    <button class="filter-btn" data-filter="noble-gas">稀有气体</button>
+                </div>
+
+                <!-- 周期表主体 -->
+                <div class="periodic-table-container">
+                    <div id="periodic-table-grid" class="periodic-table-grid"></div>
+                </div>
+
+                <!-- 图例 -->
+                <div class="legend">
+                    <h3>元素分类图例</h3>
+                    <div class="legend-items">
+                        <div class="legend-item"><span class="legend-color alkali-metal"></span>碱金属</div>
+                        <div class="legend-item"><span class="legend-color alkaline-earth"></span>碱土金属</div>
+                        <div class="legend-item"><span class="legend-color transition-metal"></span>过渡金属</div>
+                        <div class="legend-item"><span class="legend-color post-transition"></span>后过渡金属</div>
+                        <div class="legend-item"><span class="legend-color metalloid"></span>准金属</div>
+                        <div class="legend-item"><span class="legend-color nonmetal"></span>非金属</div>
+                        <div class="legend-item"><span class="legend-color halogen"></span>卤素</div>
+                        <div class="legend-item"><span class="legend-color noble-gas"></span>稀有气体</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 历史页面 -->
+            <section id="history" class="section">
+                <div class="section-header">
+                    <h2>元素周期表的历史</h2>
+                    <p>从门捷列夫到现代的科学之旅</p>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3>1869年 - 门捷列夫的突破</h3>
+                            <p>俄罗斯化学家德米特里·门捷列夫（Dmitri Mendeleev）首次发表了元素周期表。他将已知的63种元素按照原子量大小排列，发现了元素性质的周期性规律。更令人惊叹的是，他预测了当时尚未发现的元素（如镓、钪、锗）的存在及其性质。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3>1913年 - 莫斯莱的贡献</h3>
+                            <p>英国物理学家亨利·莫斯莱（Henry Moseley）通过X射线光谱研究，证明了元素的原子序数（即原子核中的质子数）才是决定元素化学性质的根本因素，而非原子量。这一发现完善了周期表的排列依据。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3>1913年 - 玻尔的原子模型</h3>
+                            <p>尼尔斯·玻尔（Niels Bohr）提出了原子的量子模型，解释了电子在原子核外分层排布的原理。这一理论揭示了周期律的量子力学本质：元素性质的周期性变化源于电子层结构的周期性。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3>1940年代 - 超铀元素的发现</h3>
+                            <p>格伦·西博格（Glenn T. Seaborg）及其团队发现了钚、镅等超铀元素，并提出了锕系理论，将锕系元素单独列为周期表中的一行，进一步完善了周期表的结构。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3>2016年 - 四个新元素加入</h3>
+                            <p>国际纯粹与应用化学联合会（IUPAC）正式确认了113号（鉨）、115号（镆）、117号（鿬）和118号（气奥）四种新元素的发现，完成了周期表的第七周期。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3>未来 - 探索第八周期</h3>
+                            <p>科学家们正在实验室中尝试合成119号及更重的元素。这些超重元素可能具有独特的性质，甚至可能存在于理论预测的"稳定岛"中，具有较长的半衰期。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="science-section">
+                    <h3>周期律原理</h3>
+                    <p>元素周期律指出：<strong>元素的性质随着原子序数的递增呈现周期性变化</strong>。这一规律的物理基础是：</p>
+                    <ul>
+                        <li><strong>电子层结构</strong>：电子按照能量高低依次填充不同的电子层（K、L、M、N...）</li>
+                        <li><strong>价电子决定性质</strong>：最外层电子（价电子）的数量决定了元素的化学性质</li>
+                        <li><strong>周期性重复</strong>：随着原子序数增加，价电子数从1递增到8，然后重复这一模式</li>
+                        <li><strong>族与周期</strong>：同一族（纵列）元素具有相似的化学性质；同一周期（横行）元素的电子层数相同</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 对比页面 -->
+            <section id="compare" class="section">
+                <div class="section-header">
+                    <h2>元素性质对比</h2>
+                    <p>选择元素进行多维度比较</p>
+                </div>
+
+                <div class="compare-selector">
+                    <div class="compare-select-group">
+                        <label>元素 A</label>
+                        <select id="compare-element-a"></select>
+                    </div>
+                    <div class="compare-select-group">
+                        <label>元素 B</label>
+                        <select id="compare-element-b"></select>
+                    </div>
+                    <div class="compare-select-group">
+                        <label>元素 C（可选）</label>
+                        <select id="compare-element-c"></select>
+                    </div>
+                    <button id="compare-btn" class="compare-btn">开始对比</button>
+                </div>
+
+                <div id="compare-result" class="compare-result hidden">
+                    <div class="compare-table-container">
+                        <table class="compare-table">
+                            <thead>
+                                <tr>
+                                    <th>性质</th>
+                                    <th id="compare-head-a"></th>
+                                    <th id="compare-head-b"></th>
+                                    <th id="compare-head-c" class="hidden"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="compare-tbody"></tbody>
+                        </table>
+                    </div>
+                    <div class="compare-chart-container">
+                        <canvas id="compare-chart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 学习页面 -->
+            <section id="learn" class="section">
+                <div class="section-header">
+                    <h2>元素知识学习</h2>
+                    <p>深入了解元素的奥秘</p>
+                </div>
+
+                <div class="learn-tabs">
+                    <button class="learn-tab active" data-tab="structure">原子结构</button>
+                    <button class="learn-tab" data-tab="properties">元素性质</button>
+                    <button class="learn-tab" data-tab="quiz">知识问答</button>
+                </div>
+
+                <!-- 原子结构 -->
+                <div id="structure" class="learn-content active">
+                    <div class="atom-viewer">
+                        <h3>原子结构可视化</h3>
+                        <p>选择一个元素，查看其原子结构</p>
+                        <select id="atom-element-select"></select>
+                          
+                          <!-- 视图切换按钮 -->
+                          <div class="view-toggle" style="display: flex; gap: 8px; margin: 12px 0;">
+                              <button id="view-image-btn" class="view-toggle-btn active" style="flex: 1; padding: 8px 16px; background: var(--accent-blue); color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 14px;">实物图片</button>
+                              <button id="view-structure-btn" class="view-toggle-btn" style="flex: 1; padding: 8px 16px; background: var(--bg-dark); color: var(--text-secondary); border: 1px solid var(--border-color); border-radius: 6px; cursor: pointer; font-size: 14px;">原子结构</button>
+                          </div>
+                        <div class="atom-display">
+                            <div id="atom-image-container" style="width: 100%; height: 300px; display: flex; align-items: center; justify-content: center; background: var(--bg-dark); border-radius: 8px; overflow: hidden;">
+                                  <img id="atom-image" src="" alt="元素实物图片" style="max-width: 100%; max-height: 100%; object-fit: contain; display: none;">
+                                  <div id="atom-image-placeholder" style="color: var(--text-secondary); text-align: center; padding: 20px;">
+                                      <p style="font-size: 48px; margin: 0 0 10px 0;">🔬</p>
+                                      <p>选择元素查看实物图片</p>
+                                  </div>
+                              </div>
+                              <canvas id="atom-canvas" style="display: none;"></canvas>
+                            <div class="atom-info">
+                                <div class="atom-info-item">
+                                    <span class="atom-label">元素名称：</span>
+                                    <span id="atom-name">-</span>
+                                </div>
+                                <div class="atom-info-item">
+                                    <span class="atom-label">原子序数：</span>
+                                    <span id="atom-number">-</span>
+                                </div>
+                                <div class="atom-info-item">
+                                    <span class="atom-label">电子排布：</span>
+                                    <span id="atom-configuration">-</span>
+                                </div>
+                                <div class="atom-info-item">
+                                    <span class="atom-label">质子数：</span>
+                                    <span id="atom-protons">-</span>
+                                </div>
+                                <div class="atom-info-item">
+                                    <span class="atom-label">中子数：</span>
+                                    <span id="atom-neutrons">-</span>
+                                </div>
+                                <div class="atom-info-item">
+                                    <span class="atom-label">电子数：</span>
+                                    <span id="atom-electrons">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 元素性质 -->
+                <div id="properties" class="learn-content">
+                    <div class="properties-grid">
+                        <div class="property-card">
+                            <h3>🔥 金属与非金属</h3>
+                            <p>元素可分为金属、非金属和准金属三大类。金属元素具有良好的导电性、导热性和延展性，占元素总数的约75%。非金属元素则表现出相反的性质。准金属（如硅、锗）介于两者之间，是重要的半导体材料。</p>
+                        </div>
+                        <div class="property-card">
+                            <h3>💧 物态变化</h3>
+                            <p>在标准状态下，大多数元素是固体，只有汞（Hg）和溴（Br₂）是液体。气体元素包括氢、氧、氮、氟、氯以及稀有气体。熔点最高的元素是钨（W，3422°C），最低的是氦（He，-272.2°C）。</p>
+                        </div>
+                        <div class="property-card">
+                            <h3>⚡ 电负性</h3>
+                            <p>电负性衡量原子吸引电子的能力。氟（F）是电负性最强的元素（4.0），而铯（Cs）和钫（Fr）的电负性最低（0.7）。电负性差异决定了化学键的类型和分子的极性。</p>
+                        </div>
+                        <div class="property-card">
+                            <h3>📏 原子半径</h3>
+                            <p>原子半径随周期和族呈现规律性变化：同一周期从左到右半径减小（核电荷增加吸引电子更紧），同一族从上到下半径增大（电子层数增加）。最大的原子是铯（Cs），最小的是氦（He）。</p>
+                        </div>
+                        <div class="property-card">
+                            <h3>🧪 化学活性</h3>
+                            <p>碱金属（如钠、钾）化学活性极高，遇水剧烈反应。卤素（如氟、氯）是最活泼的非金属。稀有气体则极其稳定，几乎不参与化学反应。元素的化学活性与其价电子数密切相关。</p>
+                        </div>
+                        <div class="property-card">
+                            <h3>🌟 同位素</h3>
+                            <p>同位素是具有相同质子数但中子数不同的同种元素的不同形式。例如碳-12和碳-14都是碳元素，但中子数不同。有些同位素是放射性的，广泛应用于医学、考古学和能源领域。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 知识问答 -->
+                <div id="quiz" class="learn-content">
+                    <div class="quiz-container">
+                        <div class="quiz-header">
+                            <h3>元素周期表知识问答</h3>
+                            <div class="quiz-progress">
+                                <span>题目 <span id="quiz-current">1</span> / <span id="quiz-total">10</span></span>
+                                <span>得分：<span id="quiz-score">0</span></span>
+                            </div>
+                        </div>
+                        <div id="quiz-question-container" class="quiz-question-container">
+                            <p id="quiz-question" class="quiz-question"></p>
+                            <div id="quiz-options" class="quiz-options"></div>
+                        </div>
+                        <div id="quiz-result" class="quiz-result hidden">
+                            <h3>问答结束！</h3>
+                            <p>你的得分：<span id="quiz-final-score"></span> / <span id="quiz-total-score"></span></p>
+                            <button id="quiz-restart" class="quiz-restart-btn">重新开始</button>
+                        </div>
+                        <button id="quiz-next" class="quiz-next-btn hidden">下一题</button>
+                    </div>
+                </div>
+            </section>
+
+        <!-- 工具页面 -->
+        <section id="tools" class="section">
+            <div class="section-header">
+                <h2>化学工具</h2>
+                <p>实用的化学学习工具</p>
+            </div>
+
+            <div class="learn-tabs">
+                <button class="learn-tab active" data-tool-tab="equation-balancer">方程式配平</button>
+                <button class="learn-tab" data-tool-tab="molar-mass">摩尔质量计算</button>
+                <button class="learn-tab" data-tool-tab="reaction-sim">反应模拟</button>
+            </div>
+
+            <!-- 方程式配平工具 -->
+            <div id="equation-balancer" class="learn-content active">
+                <div class="atom-viewer">
+                    <h3>化学方程式配平</h3>
+                    <p>输入化学方程式，自动配平并展示结果</p>
+                    <div style="margin: 16px 0;">
+                        <input type="text" id="equation-input" placeholder="例如: H2 + O2 → H2O" style="width: 100%; padding: 12px; background: var(--bg-dark); border: 1px solid var(--border-color); color: var(--text-primary); border-radius: var(--radius-sm); font-size: 16px;">
+                    </div>
+                    <button id="balance-btn" class="compare-btn" style="width: 100%; margin-bottom: 16px;">配平方程式</button>
+                    <div id="balanced-result" class="properties-grid" style="margin-top: 16px;">
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <h4 style="margin-bottom: 12px; color: var(--text-primary);">示例方程式</h4>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                            <button class="example-equation filter-btn" data-equation="H2 + O2 → H2O">H₂ + O₂ → H₂O</button>
+                            <button class="example-equation filter-btn" data-equation="Fe + O2 → Fe2O3">Fe + O₂ → Fe₂O₃</button>
+                            <button class="example-equation filter-btn" data-equation="CH4 + O2 → CO2 + H2O">CH₄ + O₂ → CO₂ + H₂O</button>
+                            <button class="example-equation filter-btn" data-equation="Na + Cl2 → NaCl">Na + Cl₂ → NaCl</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 摩尔质量计算器 -->
+            <div id="molar-mass" class="learn-content">
+                <div class="atom-viewer">
+                    <h3>摩尔质量计算器</h3>
+                    <p>输入化学式，自动计算摩尔质量</p>
+                    <div style="margin: 16px 0;">
+                        <input type="text" id="formula-input" placeholder="例如: H2SO4" style="width: 100%; padding: 12px; background: var(--bg-dark); border: 1px solid var(--border-color); color: var(--text-primary); border-radius: var(--radius-sm); font-size: 16px;">
+                    </div>
+                    <button id="calculate-molar-btn" class="compare-btn" style="width: 100%; margin-bottom: 16px;">计算摩尔质量</button>
+                    <div id="molar-result" class="properties-grid" style="margin-top: 16px;">
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <h4 style="margin-bottom: 12px; color: var(--text-primary);">示例化学式</h4>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                            <button class="example-formula filter-btn" data-formula="H2O">H₂O</button>
+                            <button class="example-formula filter-btn" data-formula="H2SO4">H₂SO₄</button>
+                            <button class="example-formula filter-btn" data-formula="NaCl">NaCl</button>
+                            <button class="example-formula filter-btn" data-formula="C6H12O6">C₆H₁₂O₆</button>
+                            <button class="example-formula filter-btn" data-formula="CaCO3">CaCO₃</button>
+                            <button class="example-formula filter-btn" data-formula="NaOH">NaOH</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 元素反应模拟 -->
+            <div id="reaction-sim" class="learn-content">
+                <div class="atom-viewer">
+                    <h3>元素反应模拟</h3>
+                    <p>选择两个元素，查看它们可能的化合物和反应方程式</p>
+                    <div class="compare-selector" style="background: transparent; padding: 0; border: none;">
+                        <div class="compare-select-group">
+                            <label>元素 1</label>
+                            <select id="element1-select"></select>
+                        </div>
+                        <div class="compare-select-group">
+                            <label>元素 2</label>
+                            <select id="element2-select"></select>
+                        </div>
+                        <button id="simulate-reaction-btn" class="compare-btn">模拟反应</button>
+                    </div>
+                    <div id="reaction-result" class="properties-grid" style="margin-top: 16px;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 学习进度页面 -->
+        <section id="progress" class="section">
+            <div class="section-header">
+                <h2>学习进度</h2>
+                <p>追踪你的化学学习历程</p>
+            </div>
+
+            <div class="properties-grid">
+                <div class="property-card">
+                    <h3>📊 学习统计</h3>
+                    <div id="progress-stats">
+                        <div class="empty-hint">开始学习后这里会显示你的学习统计</div>
+                    </div>
+                </div>
+
+                <div class="property-card">
+                    <h3>🎯 知识问答记录</h3>
+                    <div id="quiz-history">
+                        <div class="empty-hint">完成知识问答后这里会显示历史记录</div>
+                    </div>
+                </div>
+
+                <div class="property-card">
+                    <h3>💡 学习建议</h3>
+                    <div id="learning-suggestions">
+                        <div class="empty-hint">开始学习后这里会提供个性化建议</div>
+                    </div>
+                </div>
+
+                <div class="property-card">
+                    <h3>🏆 成就徽章</h3>
+                    <div id="achievements">
+                        <div class="empty-hint">完成学习任务获取徽章</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 20px;">
+                <button id="clear-progress-btn" class="compare-btn" style="background: var(--danger);">清除学习记录</button>
+            </div>
+        </section>
+
+        <!-- 生活中的元素页面 -->
+        <section id="life" class="section">
+            <div class="section-header">
+                <h2>生活中的元素</h2>
+                <p>探索化学元素在日常生活中的神奇应用</p>
+            </div>
+
+            <!-- 搜索栏 -->
+            <div class="life-search-container">
+                <div class="life-search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="life-search-input" placeholder="搜索元素名称、符号或应用场景...">
+                    <button class="search-clear-btn" id="life-search-clear">✕</button>
+                </div>
+            </div>
+
+            <!-- 快捷分类导航 -->
+            <div class="life-category-nav">
+                <div class="category-item active" data-category="all">
+                    <span class="category-icon">🌟</span>
+                    <span class="category-name">全部</span>
+                </div>
+                <div class="category-item" data-category="kitchen">
+                    <span class="category-icon">🍳</span>
+                    <span class="category-name">厨房美食</span>
+                </div>
+                <div class="category-item" data-category="tech">
+                    <span class="category-icon">📱</span>
+                    <span class="category-name">科技电子</span>
+                </div>
+                <div class="category-item" data-category="medical">
+                    <span class="category-icon">🏥</span>
+                    <span class="category-name">医疗健康</span>
+                </div>
+                <div class="category-item" data-category="home">
+                    <span class="category-icon">🏠</span>
+                    <span class="category-name">家居生活</span>
+                </div>
+                <div class="category-item" data-category="transport">
+                    <span class="category-icon">🚗</span>
+                    <span class="category-name">交通出行</span>
+                </div>
+                <div class="category-item" data-category="beauty">
+                    <span class="category-icon">💎</span>
+                    <span class="category-name">珠宝美妆</span>
+                </div>
+            </div>
+
+            <div class="life-tabs">
+                <button class="life-tab-btn active" data-tab="applications">
+                    <span class="tab-icon">🔬</span>
+                    <span>元素应用</span>
+                </button>
+                <button class="life-tab-btn" data-tab="fun-facts">
+                    <span class="tab-icon">💡</span>
+                    <span>趣味知识</span>
+                </button>
+                <button class="life-tab-btn" data-tab="value">
+                    <span class="tab-icon">💰</span>
+                    <span>价值稀缺</span>
+                </button>
+                <button class="life-tab-btn" data-tab="safety">
+                    <span class="tab-icon">⚠️</span>
+                    <span>安全警示</span>
+                </button>
+            </div>
+
+            <!-- 元素应用标签页 -->
+            <div id="applications-tab" class="life-tab-content active">
+                <div class="applications-header">
+                    <h3>生活中的元素应用</h3>
+                    <p>点击卡片查看详细介绍，探索化学元素如何融入日常生活的方方面面</p>
+                </div>
+
+                <div class="applications-grid" id="applications-grid">
+                    <div class="loading-placeholder">
+                        <div class="loading-spinner"></div>
+                        <p>加载中...</p>
+                    </div>
+                </div>
+                <div id="no-results" class="no-results hidden">
+                    <span class="no-results-icon">🔍</span>
+                    <h4>没有找到相关元素</h4>
+                    <p>试试其他关键词吧</p>
+                </div>
+            </div>
+
+            <!-- 趣味知识标签页 -->
+            <div id="fun-facts-tab" class="life-tab-content hidden">
+                <div class="fun-facts-section">
+                    <div class="fun-facts-header">
+                        <h3>💡 元素趣味知识</h3>
+                        <p>探索化学元素的冷知识，发现意想不到的奇妙事实</p>
+                    </div>
+                    <div class="fun-facts-controls">
+                        <button class="fun-fact-btn" id="random-fact-btn">
+                            <span class="btn-icon">🎲</span>
+                            <span>随机一条</span>
+                        </button>
+                        <div class="fun-fact-category-filter">
+                            <button class="fact-cat-btn active" data-fact-cat="all">全部</button>
+                            <button class="fact-cat-btn" data-fact-cat="human">人体奥秘</button>
+                            <button class="fact-cat-btn" data-fact-cat="history">历史趣闻</button>
+                            <button class="fact-cat-btn" data-fact-cat="science">科学惊奇</button>
+                            <button class="fact-cat-btn" data-fact-cat="nature">自然奇观</button>
+                        </div>
+                    </div>
+                    <div id="fun-facts-container" class="fun-facts-grid"></div>
+                </div>
+            </div>
+
+            <div id="value-tab" class="life-tab-content hidden">
+                <div class="value-section">
+                    <div class="value-intro">
+                        <h3>元素价值与稀缺度</h3>
+                    <p>探索元素的市场价值与地壳丰度，了解为什么某些元素如此珍贵</p>
+                    </div>
+                    <div class="value-grid">
+                        <div class="value-card">
+                            <div class="value-element">
+                                <div class="element-box" style="background: #b45309;">Au</div>
+                                <h4>金 (Gold)</h4>
+                            </div>
+                            <div class="value-stats">
+                                <div class="value-stat">
+                                    <span class="stat-label">市场价格</span>
+                                    <span class="stat-value">¥500+ /克</span>
+                                </div>
+                                <div class="value-stat">
+                                    <span class="stat-label">地壳丰度</span>
+                                    <span class="stat-value">0.004 ppm</span>
+                                </div>
+                                <div class="value-stat">
+                                    <span class="stat-label">丰度排名</span>
+                                    <span class="stat-value">#72</span>
+                                </div>
+                            </div>
+                            <div class="value-source">数据来源: 伦敦金属交易所 (2026)</div>
+                        </div>
+
+                        <div class="value-card premium">
+                            <div class="value-element">
+                                <div class="element-box" style="background: #7c2d12;">Rh</div>
+                                <h4>铑 (Rhodium)</h4>
+                            </div>
+                            <div class="value-stats">
+                                <div class="value-stat">
+                                    <span class="stat-label">市场价格</span>
+                                    <span class="stat-value">¥3,500+ /克</span>
+                                </div>
+                                <div class="value-stat">
+                                    <span class="stat-label">地壳丰度</span>
+                                    <span class="stat-value">0.0002 ppm</span>
+                                </div>
+                                <div class="value-stat">
+                                    <span class="stat-label">丰度排名</span>
+                                    <span class="stat-value">#79</span>
+                                </div>
+                            </div>
+                            <div class="value-source">数据来源: 铂族金属市场 (2026)</div>
+                        </div>
+
+                        <div class="value-card">
+                            <div class="value-element">
+                                <div class="element-box" style="background: #7c3aed;">Pt</div>
+                                <h4>铂 (Platinum)</h4>
+                            </div>
+                            <div class="value-stats">
+                                <div class="value-stat">
+                                    <span class="stat-label">市场价格</span>
+                                    <span class="stat-value">¥800+ /克</span>
+                                </div>
+                                <div class="value-stat">
+                                    <span class="stat-label">地壳丰度</span>
+                                    <span class="stat-value">0.005 ppm</span>
+                                </div>
+                                <div class="value-stat">
+                                    <span class="stat-label">丰度排名</span>
+                                    <span class="stat-value">#71</span>
+                                </div>
+                            </div>
+                            <div class="value-source">数据来源: 世界铂金投资协会 (2026)</div>
+                        </div>
+
+                        <div class="value-card">
+                            <div class="value-element">
+                                <div class="element-box" style="background: #dc2626;">Ag</div>
+                                <h4>银 (Silver)</h4>
+                            </div>
+                            <div class="value-stats">
+                                <div class="value-stat">
+                                    <span class="stat-label">市场价格</span>
+                                    <span class="stat-value">¥6 /克</span>
+                                </div>
+                                <div class="value-stat">
+                                    <span class="stat-label">地壳丰度</span>
+                                    <span class="stat-value">0.075 ppm</span>
+                                </div>
+                                <div class="value-stat">
+                                    <span class="stat-label">丰度排名</span>
+                                    <span class="stat-value">#66</span>
+                                </div>
+                            </div>
+                            <div class="value-source">数据来源: 上海黄金交易所 (2026)</div>
+                        </div>
+
+                        <div class="value-card">
+                            <div class="value-element">
+                                <div class="element-box" style="background: #0891b2;">Fe</div>
+                                <h4>铁 (Iron)</h4>
+                            </div>
+                            <div class="value-stats">
+                                <div class="value-stat">
+                                    <span class="stat-label">市场价格</span>
+                                    <span class="stat-value">¥0.005 /克</span>
+                                </div>
+                                <div class="value-stat">
+                                    <span class="stat-label">地壳丰度</span>
+                                    <span class="stat-value">56,300 ppm</span>
+                                </div>
+                                <div class="value-stat">
+                                    <span class="stat-label">丰度排名</span>
+                                    <span class="stat-value">#4</span>
+                                </div>
+                            </div>
+                            <div class="value-source">数据来源: 全球钢铁工业协会 (2026)</div>
+                        </div>
+
+                        <div class="value-card">
+                            <div class="value-element">
+                                <div class="element-box" style="background: #3b82f6;">Al</div>
+                                <h4>铝 (Aluminum)</h4>
+                            </div>
+                            <div class="value-stats">
+                                <div class="value-stat">
+                                    <span class="stat-label">市场价格</span>
+                                    <span class="stat-value">¥0.02 /克</span>
+                                </div>
+                                <div class="value-stat">
+                                    <span class="stat-label">地壳丰度</span>
+                                    <span class="stat-value">82,300 ppm</span>
+                                </div>
+                                <div class="value-stat">
+                                    <span class="stat-label">丰度排名</span>
+                                    <span class="stat-value">#3</span>
+                                </div>
+                            </div>
+                            <div class="value-source">数据来源: 伦敦金属交易所 (2026)</div>
+                        </div>
+                    </div>
+                    <div class="value-chart">
+                        <h4>地壳丰度对比图</h4>
+                        <div class="chart-container">
+                            <div class="chart-bar">
+                                <div class="chart-label">铝 (Al)</div>
+                                <div class="chart-bar-fill" style="width: 82%; background: #3b82f6;"></div>
+                                <div class="chart-value">82,300 ppm</div>
+                            </div>
+                            <div class="chart-bar">
+                                <div class="chart-label">铁 (Fe)</div>
+                                <div class="chart-bar-fill" style="width: 56%; background: #0891b2;"></div>
+                                <div class="chart-value">56,300 ppm</div>
+                            </div>
+                            <div class="chart-bar">
+                                <div class="chart-label">银 (Ag)</div>
+                                <div class="chart-bar-fill" style="width: 0.075%; background: #dc2626;"></div>
+                                <div class="chart-value">0.075 ppm</div>
+                            </div>
+                            <div class="chart-bar">
+                                <div class="chart-label">金 (Au)</div>
+                                <div class="chart-bar-fill" style="width: 0.004%; background: #b45309;"></div>
+                                <div class="chart-value">0.004 ppm</div>
+                            </div>
+                            <div class="chart-bar">
+                                <div class="chart-label">铑 (Rh)</div>
+                                <div class="chart-bar-fill" style="width: 0.002%; background: #7c2d12;"></div>
+                                <div class="chart-value">0.0002 ppm</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="safety-tab" class="life-tab-content hidden">
+                <div class="safety-section">
+                    <div class="safety-intro">
+                        <h3>实验室安全警示</h3>
+                    <p>了解危险元素的特性，学习正确的安全处理方法</p>
+                    </div>
+                    <div class="safety-grid">
+                        <div class="safety-card danger">
+                            <div class="safety-header">
+                                <div class="safety-icon">⚡</div>
+                                <div>
+                                    <h4>碱金属 (Li, Na, K)</h4>
+                                    <span class="safety-type">遇水爆炸</span>
+                                </div>
+                            </div>
+                            <div class="safety-content">
+                                <div class="safety-warning">
+                                    <h5>危险特性</h5>
+                                    <p>碱金属与水剧烈反应，释放氢气并产生高温，可能引发爆炸或火灾。反应强度随原子量增加而增大（钾 > 钠 > 锂）。</p>
+                                </div>
+                                <div class="safety-precaution">
+                                    <h5>安全处理</h5>
+                                    <ul>
+                                        <li>• 必须储存在矿物油或惰性气体中</li>
+                                        <li>• 使用镊子操作，严禁直接接触</li>
+                                        <li>• 工作区域配备干粉灭火器</li>
+                                        <li>• 远离水源和潮湿环境</li>
+                                    </ul>
+                                </div>
+                                <div class="safety-emergency">
+                                    <h5>紧急应对</h5>
+                                    <p><strong>火灾:</strong> 使用干粉灭火器或干沙扑灭，严禁用水或泡沫灭火器。</p>
+                                    <p><strong>皮肤接触:</strong> 立即用大量清水冲洗至少15分钟，就医。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="safety-card toxic">
+                            <div class="safety-header">
+                                <div class="safety-icon">☠️</div>
+                                <div>
+                                    <h4>卤素 (F₂, Cl₂, Br₂)</h4>
+                                    <span class="safety-type">剧毒/强腐蚀性</span>
+                                </div>
+                            </div>
+                            <div class="safety-content">
+                                <div class="safety-warning">
+                                    <h5>危险特性</h5>
+                                    <p>卤素具有强烈的刺激性和毒性，氟气是最活泼的元素，氯气曾被用作化学武器。溴会造成严重的化学灼伤。</p>
+                                </div>
+                                <div class="safety-precaution">
+                                    <h5>安全处理</h5>
+                                    <ul>
+                                        <li>• 必须在通风橱中操作</li>
+                                        <li>• 佩戴防毒面具和防护手套</li>
+                                        <li>• 使用特氟龙或玻璃容器</li>
+                                        <li>• 准备应急洗眼器</li>
+                                    </ul>
+                                </div>
+                                <div class="safety-emergency">
+                                    <h5>紧急应对</h5>
+                                    <p><strong>吸入:</strong> 立即转移到新鲜空气处，保持呼吸道通畅，吸氧，就医。</p>
+                                    <p><strong>皮肤/眼睛接触:</strong> 用大量水冲洗至少20分钟，就医。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="safety-card radioactive">
+                            <div class="safety-header">
+                                <div class="safety-icon">☢️</div>
+                                <div>
+                                    <h4>放射性元素 (U, Ra, Po)</h4>
+                                    <span class="safety-type">电离辐射危害</span>
+                                </div>
+                            </div>
+                            <div class="safety-content">
+                                <div class="safety-warning">
+                                    <h5>危险特性</h5>
+                                    <p>放射性元素发射α、β、γ射线，可能造成DNA损伤、癌症、急性辐射综合症，甚至死亡。</p>
+                                </div>
+                                <div class="safety-precaution">
+                                    <h5>安全处理</h5>
+                                    <ul>
+                                        <li>• 只能在授权的辐射实验室进行</li>
+                                        <li>• 使用铅或混凝土屏蔽</li>
+                                        <li>• 佩戴个人剂量计</li>
+                                        <li>• 严格控制接触时间</li>
+                                    </ul>
+                                </div>
+                                <div class="safety-emergency">
+                                    <h5>紧急应对</h5>
+                                    <p><strong>外照射:</strong> 立即撤离污染区，去除污染衣物，淋浴。</p>
+                                    <p><strong>内照射:</strong> 催吐（如误食），服用阻吸收剂，立即就医。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="safety-card corrosive">
+                            <div class="safety-header">
+                                <div class="safety-icon">🧪</div>
+                                <div>
+                                    <h4>强腐蚀性物质</h4>
+                                    <span class="safety-type">化学灼伤</span>
+                                </div>
+                            </div>
+                            <div class="safety-content">
+                                <div class="safety-warning">
+                                    <h5>危险特性</h5>
+                                    <p>强酸（如浓硫酸）、强碱（如氢氧化钠）会严重腐蚀皮肤和组织，造成永久性损伤。</p>
+                                </div>
+                                <div class="safety-precaution">
+                                    <h5>安全处理</h5>
+                                    <ul>
+                                        <li>• 佩戴耐酸碱手套和护目镜</li>
+                                        <li>• 穿防护服和围裙</li>
+                                        <li>• 稀释时酸入水，切勿水入酸</li>
+                                        <li>• 准备中和剂和应急喷淋</li>
+                                    </ul>
+                                </div>
+                                <div class="safety-emergency">
+                                    <h5>紧急应对</h5>
+                                    <p><strong>皮肤接触:</strong> 立即用大量清水冲洗至少30分钟，然后用适当的中和剂处理，就医。</p>
+                                    <p><strong>眼睛接触:</strong> 用洗眼器冲洗至少15分钟，保持眼睑张开，就医。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+        <!-- 元素详情模态框 -->
+        <div id="element-modal" class="modal hidden">
+            <div class="modal-content">
+                <button class="modal-close">✕</button>
+                <div id="element-detail" class="element-detail"></div>
+            </div>
+        </div>
+
+        <!-- 生活模块详情模态框 -->
+        <div id="life-detail-modal" class="modal hidden">
+            <div class="modal-content life-detail-content">
+                <button class="modal-close life-detail-close">✕</button>
+                <div id="life-detail-body"></div>
+            </div>
+        </div>
+
+        <!-- 元素发现游戏模态框 -->
+        <div id="game-modal" class="modal hidden">
+            <div class="modal-content game-modal-content">
+                <button class="modal-close game-modal-close">✕</button>
+                <div class="game-modal-header">
+                    <h3>🎯 发现元素游戏</h3>
+                    <div class="game-info">
+                        <span class="game-level">第 <span id="modal-game-level">1</span> 关</span>
+                        <span class="game-points">得分: <span id="modal-game-score">0</span></span>
+                    </div>
+                </div>
+                <div class="game-modal-body">
+                    <div id="modal-game-hint" class="modal-game-hint"></div>
+                    <div id="modal-game-options" class="modal-game-options"></div>
+                    <div id="modal-game-feedback" class="modal-game-feedback"></div>
+                    <button id="modal-game-next" class="modal-game-next-btn hidden">下一题</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部导航 -->
+        <footer class="footer-nav">
+            <button class="footer-btn active" data-section="periodic-table">
+                <span class="footer-icon">📊</span>
+                <span class="footer-text">周期表</span>
+            </button>
+            <button class="footer-btn" data-section="history">
+                <span class="footer-icon">📜</span>
+                <span class="footer-text">历史</span>
+            </button>
+            <button class="footer-btn" data-section="compare">
+                <span class="footer-icon">⚖️</span>
+                <span class="footer-text">对比</span>
+            </button>
+            <button class="footer-btn" data-section="learn">
+                <span class="footer-icon">📚</span>
+                <span class="footer-text">学习</span>
+            </button>
+            <button class="footer-btn" data-section="tools">
+                <span class="footer-icon">🔧</span>
+                <span class="footer-text">工具</span>
+            </button>
+            <button class="footer-btn" data-section="progress">
+                <span class="footer-icon">📈</span>
+                <span class="footer-text">进度</span>
+            </button>
+            <button class="footer-btn" data-section="life">
+                <span class="footer-icon">🌍</span>
+                <span class="footer-text">生活</span>
+            </button>
+        </footer>
+    </div>
+
+    <script src="element-images.js"></script>
+    <script src="data_(1).js"></script>
+    <script src="script_(1).js"></script>
+</body>
+</html>
